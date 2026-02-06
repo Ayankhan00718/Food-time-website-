@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Time | Fast Food Karachi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Oswald:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --food-red: #d32f2f;
+            --food-yellow: #ffc107;
+            --food-dark: #1a1a1a;
+            --white: #ffffff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Oswald', sans-serif; scroll-behavior: smooth; }
+        body { background-color: var(--food-dark); color: var(--white); }
+
+        /* Navigation with Logo Fix */
+        nav {
+            padding: 10px 5%;
+            display: flex; justify-content: space-between; align-items: center;
+            background: rgba(0,0,0,0.95); border-bottom: 3px solid var(--food-red);
+            position: sticky; top: 0; z-index: 1000;
+        }
+        /* Logo Styling */
+        .logo-box { display: flex; align-items: center; text-decoration: none; }
+        .logo-icon { font-size: 30px; margin-right: 10px; }
+        .logo-text { font-family: 'Bangers', cursive; font-size: 28px; color: var(--food-yellow); }
+        .logo-text span { color: var(--food-red); }
+
+        .nav-links a {
+            color: white; text-decoration: none; margin-left: 20px;
+            font-weight: bold; text-transform: uppercase; font-size: 14px;
+        }
+
+        /* Hero */
+        .hero {
+            height: 60vh;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1594179047519-f347310d3322?auto=format&fit=crop&w=1500');
+            background-size: cover; background-position: center;
+            display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
+        }
+        .hero h1 { font-family: 'Bangers', cursive; font-size: clamp(40px, 8vw, 80px); color: var(--food-yellow); text-shadow: 3px 3px var(--food-red); }
+        
+        .btn-order-whatsapp {
+            background: #25d366; color: white; padding: 12px 30px;
+            border-radius: 50px; text-decoration: none; font-weight: bold;
+            display: inline-block; margin-top: 20px; border: 2px solid white;
+            transition: 0.3s;
+        }
+
+        /* Menu Section */
+        .menu-container { padding: 60px 5%; }
+        .category-header {
+            background: var(--food-yellow); color: #000;
+            display: inline-block; padding: 10px 35px;
+            font-size: 28px; font-weight: 900;
+            transform: skewX(-10deg); margin-bottom: 30px;
+            border-left: 8px solid var(--food-red);
+        }
+
+        .category-content { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-bottom: 50px; }
+        .category-image img { width: 100%; height: 250px; object-fit: cover; border-radius: 15px; border: 3px solid var(--food-yellow); }
+
+        .item {
+            display: flex; justify-content: space-between;
+            padding: 10px 0; border-bottom: 1px dashed #444; font-size: 17px;
+        }
+        .item span:first-child { font-weight: 700; color: var(--food-yellow); text-transform: uppercase; }
+
+        /* Deal Box */
+        .deal-box {
+            background: var(--food-red); padding: 30px; border-radius: 20px;
+            text-align: center; border: 4px solid var(--food-yellow); margin: 20px 0;
+        }
+
+        /* Location */
+        #location { padding: 80px 5%; background: #111; text-align: center; }
+        .address-box {
+            background: var(--food-dark); padding: 30px; border-radius: 15px;
+            border: 2px solid var(--food-red); display: inline-block; max-width: 500px;
+        }
+
+        /* Floating WhatsApp */
+        .whatsapp-float {
+            position: fixed; bottom: 20px; right: 20px;
+            background: #25d366; color: white; width: 60px; height: 60px;
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            box-shadow: 2px 2px 10px rgba(0,0,0,0.5); z-index: 2000;
+        }
+
+        footer { background: #000; padding: 30px; text-align: center; border-top: 2px solid var(--food-red); }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo-box">
+            <span class="logo-icon">⏰</span>
+            <div class="logo-text">FOOD <span>TIME</span></div>
+        </div>
+        <div class="nav-links">
+            <a href="#menu">Menu</a>
+            <a href="#location">Location</a>
+        </div>
+    </nav>
+
+    <a href="https://wa.me/923332534907" class="whatsapp-float" target="_blank">
+        <svg width="35" height="35" fill="white" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.313 1.592 5.448 0 9.886-4.438 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884 0 2.225.658 3.233 1.977 5.231l-1.118 4.082 4.209-1.102z"/></svg>
+    </a>
+
+    <section class="hero">
+        <h1>FOOD TIME FAST FOOD</h1>
+        <p>Shahrah-e-Jahangir Rd, Federal B Area, Karachi</p>
+        <a href="https://wa.me/923332534907" class="btn-order-whatsapp">ORDER ON WHATSAPP</a>
+    </section>
+
+    <div class="menu-container" id="menu">
+        
+        <div class="menu-category">
+            <h2 class="category-header">BURGER TIME</h2>
+            <div class="category-content">
+                <div class="category-image"><img src="https://images.unsplash.com/photo-1571091718767-18b5b1457add?auto=format&fit=crop&w=800" alt="Zinger Burger"></div>
+                <div>
+                    <div class="item"><span>ZINGER BURGER</span><span>330</span></div>
+                    <div class="item"><span>CUBES BURGER CHEESE</span><span>370</span></div>
+                    <div class="item"><span>ZINGER JALAPENO</span><span>350</span></div>
+                    <div class="item"><span>ZINGER CHEESE</span><span>370</span></div>
+                    <div class="item"><span>ZINGER DOUBLE CRISPY</span><span>500</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="menu-category">
+            <h2 class="category-header">SANDWICHES</h2>
+            <div class="category-content">
+                <div>
+                    <div class="item"><span>CHICKEN SANDWICH</span><span>330</span></div>
+                    <div class="item"><span>CHICKEN SANDWICH CHEESE</span><span>370</span></div>
+                    <div class="item"><span>CLUB SANDWICH</span><span>360</span></div>
+                    <div class="item"><span>BBQ CLUB SANDWICH</span><span>400</span></div>
+                    <div class="item"><span>MALAI CLUB SANDWICH</span><span>400</span></div>
+                    <div class="item"><span>CRISPY CLUB SANDWICH</span><span>420</span></div>
+                    <div class="item"><span>JUMBO CLUB SANDWICH</span><span>500</span></div>
+                </div>
+                <div class="category-image"><img src="https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=800" alt="Club Sandwich"></div>
+            </div>
+        </div>
+
+        <div class="menu-category">
+            <h2 class="category-header">SPECIAL ITEM</h2>
+            <div class="category-content">
+                <div class="category-image"><img src="https://images.unsplash.com/photo-1626700051175-6818013e1d4f?auto=format&fit=crop&w=800" alt="Crispy Wrap"></div>
+                <div>
+                    <div class="item"><span>GRYO PITA ROLL</span><span>260</span></div>
+                    <div class="item"><span>CRISPY WRAP</span><span>260</span></div>
+                    <div class="item"><span>CHICKEN STRIPS 6PCS</span><span>320</span></div>
+                    <div class="item"><span>STRIPS WITH FRIES</span><span>360</span></div>
+                    <div class="deal-box">
+                        <p style="font-weight: bold;">3 CRISPY WRAP: 750</p>
+                        <p style="font-weight: bold;">3 GYRO DEAL: 750</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="deal-box" style="background: var(--food-yellow); color: black;">
+            <h2 style="font-family: 'Bangers'; font-size: 40px;">COMBO 1</h2>
+            <p>5 ZINGER BURGER WITH FRIES 1.5 COLD DRINK</p>
+            <h1 style="font-size: 50px;">1750</h1>
+        </div>
+
+        <div class="menu-category">
+            <h2 class="category-header">PIZZA FRIES</h2>
+            <div class="category-content">
+                <div class="category-image">
+                    <img src="https://images.unsplash.com/photo-1585109649139-366815a0d713?auto=format&fit=crop&w=800" alt="Pizza Fries">
+                </div>
+                <div>
+                    <div class="item"><span>SINGLE FRIES (LIMITED)</span><span>180</span></div>
+                    <div class="item"><span>FRIES WITH MAYO DIP (LMD)</span><span>220</span></div>
+                    <div class="item"><span>PIZZA FRIES SIMPLE</span><span>300</span></div>
+                    <div class="item"><span>PIZZA FRIES CHICKEN</span><span>350</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="menu-category">
+            <div class="category-content">
+                <div>
+                    <h2 class="category-header">BROAST</h2>
+                    <div class="category-image">
+                        <img src="https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=800" alt="Crispy Broast">
+                    </div>
+                    <div class="item" style="margin-top:15px;"><span>CHEST QTR</span><span>450</span></div>
+                </div>
+                <div>
+                    <h2 class="category-header">EXTRA ITEM</h2>
+                    <div class="item"><span>RAITA</span><span>50/30</span></div>
+                    <div class="item"><span>MAYO DIP / CHEESE SLICE</span><span>40</span></div>
+                    <div class="item"><span>EXTRA BUN</span><span>30</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <section id="location">
+        <h2 class="category-header">OUR LOCATION</h2><br>
+        <div class="address-box">
+            <p style="font-size: 20px; font-weight: bold; color: var(--food-yellow);">Shahrah-e-Jahangir Rd, Federal B Area</p>
+            <p>Gulshan e Shamim, Karachi</p>
+            <p style="font-size: 14px; margin-top: 10px; color: #aaa;">Located in: Shamim Tower and shopping mall</p>
+            <p style="margin-top: 15px; color: var(--food-red); font-weight: bold;">TIMINGS: 5:00 PM - 3:00 AM</p>
+        </div>
+    </section>
+
+    <footer>
+        <p>Order Now: 0333 2534907</p>
+    </footer>
+
+</body>
+</html>
